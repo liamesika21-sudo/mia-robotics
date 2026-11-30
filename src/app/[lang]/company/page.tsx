@@ -20,7 +20,8 @@ export default async function CompanyPage({ params }: Props) {
   const locale = (isLocale(lang) ? lang : "en") as Locale;
   const t = getDict(locale);
   const C = t.company;
-  const investorHref = site.investorsEmail ? `mailto:${site.investorsEmail}` : href(locale, "contact");
+  // Investor enquiries go through the form and are delivered to investor relations (see api/contact).
+  const investorHref = href(locale, "contact", "request=investors");
 
   return (
     <>
@@ -78,7 +79,6 @@ export default async function CompanyPage({ params }: Props) {
           </Reveal>
           <Reveal className="investors__side" delay={120}>
             <p className="lead">{C.investors.body}</p>
-            {site.investorsEmail && <p className="investors__mail" dir="ltr">{site.investorsEmail}</p>}
             <Button href={investorHref} variant="ghost">
               {C.investors.cta}
             </Button>

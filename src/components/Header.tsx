@@ -6,9 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { href, type Locale, type PageKey } from "@/lib/i18n";
 import type { Dict } from "@/content";
 import { Arrow, Logo } from "./ui";
-import LanguageSwitcher from "./LanguageSwitcher";
 
-const pages: PageKey[] = ["home", "platform", "company", "contact"];
+const pages = ["home", "platform", "company", "contact"] as const;
 
 export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }) {
   const pathname = usePathname() || `/${locale}`;
@@ -78,7 +77,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
   };
 
   return (
-    <header className={`site-header${scrolled ? " is-solid" : ""}${open ? " is-open" : ""}`}>
+    <header className={`site-header${scrolled || pathname.startsWith(href(locale, "privacy")) ? " is-solid" : ""}${open ? " is-open" : ""}`}>
       <a href="#main" className="skip-link">
         {t.skip}
       </a>
@@ -100,7 +99,6 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
         </nav>
 
         <div className="site-header__actions">
-          <LanguageSwitcher locale={locale} label={t.langLabel} />
           {!onContact && (
             <Link
               href={href(locale, "contact")}
@@ -151,7 +149,6 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }
           </ol>
         </nav>
         <div className="mobile-menu__foot">
-          <LanguageSwitcher locale={locale} label={t.langLabel} />
           <Link href={href(locale, "contact")} className="btn btn--primary">
             <span>{t.demo}</span>
             <Arrow />

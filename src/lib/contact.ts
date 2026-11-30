@@ -33,6 +33,8 @@ export type ContactInput = {
   datasheet?: boolean;
   /** Opt in to MIA Robotics news. Optional, never pre-ticked. */
   updates?: boolean;
+  /** "investors" when the visitor came from Investor relations (Company page). Area of use is not asked then. */
+  topic?: "demo" | "investors";
 };
 
 export type FieldError = "required" | "email" | "phone" | "tooLong";
@@ -51,8 +53,10 @@ export function validateContact(v: ContactInput): Errors {
   else if (s(v.organization).length > LIMITS.organization) e.organization = "tooLong";
   if (!s(v.email)) e.email = "required";
   else if (s(v.email).length > LIMITS.email || !EMAIL.test(s(v.email))) e.email = "email";
-  if (!s(v.area)) e.area = "required";
-  else if (!(AREA_KEYS as readonly string[]).includes(s(v.area))) e.area = "required";
+  if (v.topic !== "investors") {
+    if (!s(v.area)) e.area = "required";
+    else if (!(AREA_KEYS as readonly string[]).includes(s(v.area))) e.area = "required";
+  }
   if (s(v.phone) && !PHONE.test(s(v.phone))) e.phone = "phone";
   if (s(v.message).length > LIMITS.message) e.message = "tooLong";
   return e;

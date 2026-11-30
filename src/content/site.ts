@@ -4,25 +4,11 @@
  */
 export const site = {
   name: "MIA Robotics",
-  /**
-   * Public address used for canonical, og:url, og:image, hreflang, robots.txt and sitemap.xml.
-   * Order: NEXT_PUBLIC_SITE_URL (set this once the custom domain is live), then the production
-   * domain Vercel exposes at build time, then a local fallback for `npm run dev`.
-   */
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
-    "https://mia-robotics.vercel.app"
-  ).replace(/\/$/, ""),
+  /** Public address used for canonical, og:url, og:image, hreflang, robots.txt and sitemap.xml. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mia-robotics.com").replace(/\/$/, ""),
 
   /** Full product film on YouTube (lazy-loaded, privacy-enhanced embed). */
   youtubeId: "5NRKtT-eUHc",
-
-  /**
-   * Hebrew copy is a DRAFT until the client approves it. While false, Hebrew pages are noindex and
-   * show a draft notice. They are listed in the sitemap and hreflang either way (client request, 16 Nov).
-   */
-  hebrewApproved: false,
 
   /** Technical specifications stay completely out of the HTML until approved (see content/specs.ts). */
   specsApproved: false,
@@ -44,6 +30,20 @@ export const site = {
 
   /** Public contact email shown in the closing "See it in the field" section. Empty = not shown. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+
+  /**
+   * Home "The technology": Amit's studio film of the robot's components. While null, a studio still is shown.
+   * Example: { src: "/video/technology-1280.mp4", poster: "/images/technology-poster.webp" }
+   */
+  technologyVideo: null as null | { src: string; poster?: string },
+
+  /**
+   * Privacy policy and visit/lead measurement. Ron approves both before they go live (email 29 Nov).
+   * privacyApproved: shows the Privacy Policy links in the footer and the form, and lets the page be indexed.
+   * analyticsApproved: loads Vercel Web Analytics (no cookies) and records form events.
+   */
+  privacyApproved: false,
+  analyticsApproved: false,
 
   /** Parent company site (opened from the MIA Dynamics logo). */
   dynamicsUrl: "https://miadynamics.com/",

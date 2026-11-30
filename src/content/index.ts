@@ -1,8 +1,7 @@
 import en, { type Dict } from "./en";
-import he from "./he";
 import type { Locale } from "@/lib/i18n";
 
-const dicts: Record<Locale, Dict> = { en, he };
+const dicts: Record<Locale, Dict> = { en };
 export function getDict(locale: Locale): Dict {
   return dicts[locale];
 }

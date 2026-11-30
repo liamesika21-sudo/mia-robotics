@@ -1,6 +1,6 @@
 # MIA Robotics — website
 
-Bilingual (EN / HE) marketing site for **MIA Robotics** and the **MIA R** UGV.
+English marketing site for **MIA Robotics** and the **MIA R** UGV.
 
 Copy rules from the client: the model is always "MIA R"; no dashes, hyphens or slashes in site copy.
 Next.js 16 (App Router) · React 19 · TypeScript · plain CSS (design tokens in `src/styles/globals.css`).
@@ -19,12 +19,15 @@ Node 20.9+ is required. Fonts are self-hosted (`src/fonts`), so the build needs 
 
 ## Pages and routes
 
-| Page     | EN             | HE             |
-|----------|----------------|----------------|
-| Home     | `/en`          | `/he`          |
-| Platform | `/en/platform` | `/he/platform` |
-| Company  | `/en/company`  | `/he/company`  |
-| Contact  | `/en/contact`  | `/he/contact`  |
+| Page     | Path           |
+|----------|----------------|
+| Home     | `/en`          |
+| Platform | `/en/platform` |
+| Company  | `/en/company`  |
+| Contact  | `/en/contact`  |
+| Privacy  | `/en/privacy` (linked once `privacyApproved` is true) |
+
+Hebrew was removed on 30 Nov 2026; every `/he` address redirects permanently to its `/en` twin.
 
 `/en/contact?request=datasheet` opens the form with "Send me the datasheet" ticked.
 
@@ -59,13 +62,15 @@ Content that needs client approval stays hidden until a switch is flipped:
 
 | Switch | Effect while `false` |
 |---|---|
-| `hebrewApproved` | Hebrew pages are `noindex`, left out of the sitemap and hreflang, and show a "draft translation" banner. |
+| `privacyApproved` | The Privacy Policy page exists but is `noindex`, not in the sitemap and not linked from the footer or form. |
+| `analyticsApproved` | Vercel Web Analytics is not loaded and no form events are recorded. |
 | `specsApproved` | The specifications section renders **nothing**: no markup, no data in the page source. |
 | `teamApproved` | The team grid is not rendered. It also needs every member to have an approved photo. |
 
 ## How to update content
 
-- **All copy:** `src/content/en.ts` (English) and `src/content/he.ts` (Hebrew, same structure, enforced by TypeScript).
+- **All copy:** `src/content/en.ts`.
+- **The technology film:** put Amit's file in `public/video/` and set `technologyVideo` in `src/content/site.ts`.
 - **Technical specifications:** add approved rows to `src/content/specs.ts`, then set `specsApproved: true`.
 - **Team:** add members (name, role, photo path in `/public/images/team/…`) to `src/content/team.ts`, then set `teamApproved: true`.
 - **Full product film:** change `youtubeId` in `src/content/site.ts`.
@@ -93,7 +98,7 @@ src/
                          AdaptiveTiltExplainer + TiltDiagram, SteeringComparison,
                          sections.tsx (Challenge, Missions, Backed, Final CTA, Platform/Company blocks),
                          DemoRequestForm, Footer, Reveal
-  content/               en.ts, he.ts, site.ts (switches), specs.ts, team.ts
+  content/               en.ts, site.ts (switches), specs.ts, team.ts
   lib/                   i18n, SEO metadata, contact schema, scroll hooks
   styles/globals.css     tokens + all styles (logical properties for RTL)
 ```

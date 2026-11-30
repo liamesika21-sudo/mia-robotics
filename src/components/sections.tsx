@@ -88,46 +88,6 @@ export function PayloadStrip({ t }: { t: Dict["payload"] }) {
   );
 }
 
-export function MissionApplicationsGrid({ t }: { t: Dict["missions"] }) {
-  return (
-    <section className="section section--light missions" aria-labelledby="missions-title">
-      <div className="container">
-        <div className="split-head">
-          <Reveal>
-            <Title lines={t.title} accentFrom={t.accentFrom} id="missions-title" />
-          </Reveal>
-          <Reveal className="split-head__side" delay={120}>
-            <p className="lead">{t.side}</p>
-          </Reveal>
-        </div>
-        <ul className="missions__grid">
-          {t.items.map((m, i) => (
-            <Reveal as="li" key={m.n} className="mission" delay={(i % 3) * 70}>
-              <div className="mission__head">
-                <span className="mission__n">{m.n}</span>
-                <h3 className="mission__t">{m.t}</h3>
-              </div>
-              <div className="mission__frame">
-                <Image
-                  src={m.img}
-                  alt={m.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  className="mission__img"
-                />
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-        <p className="missions__civil">
-          <b>{t.civilianLead}</b> {t.civilian}
-        </p>
-        <p className="notice notice--light">* {t.notice}</p>
-      </div>
-    </section>
-  );
-}
-
 export function BackedSection({ t }: { t: Dict["backed"] }) {
   return (
     <section className="section section--charcoal backed" aria-labelledby="backed-title">
@@ -246,18 +206,31 @@ export function TechnologyCapabilities({ t }: { t: Dict["platform"]["capabilitie
 
 const configImages = ["/images/payload-loaded.webp", "/images/r4x4-field-side.webp", "/images/mission-03.webp", "/images/payload-deck.webp"];
 
-export function ProductConfigurations({ t }: { t: Dict["platform"]["configs"] }) {
+/**
+ * The four configuration cards (image + status). Used on Platform ("One platform. Many missions.") and,
+ * with its own title and the civilian line, on Home ("One platform. Any mission.").
+ */
+export function ProductConfigurations({
+  t,
+  heading,
+  civilian,
+}: {
+  t: Dict["platform"]["configs"];
+  heading?: { title: readonly string[]; accentFrom: number };
+  civilian?: { lead: string; text: string };
+}) {
+  const h = heading || t;
   return (
     <section className="section section--light configs" aria-labelledby="configs-title">
       <div className="container">
         <Reveal>
-          <Title lines={t.title} accentFrom={t.accentFrom} id="configs-title" />
+          <Title lines={h.title} accentFrom={h.accentFrom} id="configs-title" />
         </Reveal>
         <ul className="configs__grid">
           {t.items.map((c, i) => (
             <Reveal as="li" key={c.t} className="config" delay={i * 80}>
               <div className="config__img">
-                <Image src={configImages[i]} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <Image src={configImages[i]} alt={`MIA R, ${c.t.toLowerCase()} configuration`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
               </div>
               <div className="config__body">
                 <span className={`status status--${c.k}`}>
@@ -269,6 +242,11 @@ export function ProductConfigurations({ t }: { t: Dict["platform"]["configs"] })
             </Reveal>
           ))}
         </ul>
+        {civilian && (
+          <p className="missions__civil">
+            <b>{civilian.lead}</b> {civilian.text}
+          </p>
+        )}
         <p className="notice notice--light">* {t.note}</p>
       </div>
     </section>

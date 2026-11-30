@@ -6,6 +6,10 @@ import type { Dict } from "@/content";
 import { AREA_KEYS, validateContact, type ContactInput, type Errors } from "@/lib/contact";
 import type { Locale } from "@/lib/i18n";
 import { Arrow } from "./ui";
+import Link from "next/link";
+import { track } from "@vercel/analytics";
+import { site } from "@/content/site";
+import { href } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -17,6 +21,7 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
   const [datasheet, setDatasheet] = useState(false);
   const [updates, setUpdates] = useState(false);
   const [fromDatasheet, setFromDatasheet] = useState(false);
+  const [investors, setInvestors] = useState(false);
   const startedAt = useRef<number>(0);
   const summary = useRef<HTMLDivElement>(null);
   const success = useRef<HTMLDivElement>(null);
@@ -27,6 +32,7 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
       setDatasheet(true);
       setFromDatasheet(true);
     }
+    if (params?.get("request") === "investors") setInvestors(true);
   }, [params]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -40,8 +46,9 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
       area: String(fd.get("area") || ""),
       phone: String(fd.get("phone") || ""),
       message: String(fd.get("message") || ""),
-      datasheet,
+      datasheet: investors ? false : datasheet,
       updates,
+      topic: investors ? "investors" : "demo",
     };
     const errs = validateContact(data);
     setErrors(errs);
@@ -65,6 +72,10 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
       if (res.ok && json.ok) {
+        if (site.analyticsApproved) {
+          // Event names and fields only; no personal details go to analytics.
+          track(data.topic === "investors" ? "investor_request" : "demo_request", { datasheet: !!data.datasheet, updates: !!data.updates });
+        }
         setStatus("success");
         requestAnimationFrame(() => success.current?.focus());
         return;
@@ -103,6 +114,8 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
         {status === "error" && (serverMsg || (hasErrors ? t.errors.summary : ""))}
       </div>
 
+      {investors && <p className="form__topic">{t.investorsTopic}</p>}
+
       <div className="form__grid">
         <Field id="name" label={t.name} error={err("name")} required>
           <input id="name" name="name" autoComplete="name" required maxLength={120} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
@@ -116,6 +129,7 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
         <Field id="phone" label={t.phone} hint={t.optional} error={err("phone")}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" dir="ltr" maxLength={40} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} />
         </Field>
+        {!investors && (
         <Field id="area" label={t.area} error={err("area")} required wide>
           <select id="area" name="area" required defaultValue="" aria-invalid={!!errors.area} aria-describedby={errors.area ? "area-err" : undefined}>
             <option value="" disabled>
@@ -128,6 +142,7 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
             ))}
           </select>
         </Field>
+        )}
         <Field id="message" label={t.message} hint={t.optional} error={err("message")} wide>
           <textarea id="message" name="message" rows={5} maxLength={4000} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
         </Field>
@@ -139,11 +154,13 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
+{!investors && (
       <label className="check">
         <input type="checkbox" name="datasheet" checked={datasheet} onChange={(e) => setDatasheet(e.target.checked)} />
         <span className="check__box" aria-hidden="true" />
         <span>{t.datasheet}</span>
       </label>
+      )}
 
       <label className="check">
         <input type="checkbox" name="updates" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
@@ -153,10 +170,18 @@ export default function DemoRequestForm({ t, locale }: { t: Dict["contact"]["for
 
       <div className="form__foot">
         <button type="submit" className="btn btn--primary btn--lg" disabled={status === "sending"} aria-busy={status === "sending"}>
-          <span>{status === "sending" ? t.sending : fromDatasheet || datasheet ? t.submitNeutral : t.submit}</span>
+          <span>{status === "sending" ? t.sending : investors || fromDatasheet || datasheet ? t.submitNeutral : t.submit}</span>
           <Arrow />
         </button>
-        <p id="form-privacy" className="form__privacy">{t.privacy}</p>
+        <p id="form-privacy" className="form__privacy">
+          {t.privacy}
+          {site.privacyApproved && (
+            <>
+              {" "}
+              <Link href={href(locale, "privacy")}>{t.privacyLink}</Link>
+            </>
+          )}
+        </p>
       </div>
     </form>
   );

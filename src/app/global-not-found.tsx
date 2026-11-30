@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import en from "@/content/en";
-import he from "@/content/he";
 import { Logo } from "@/components/ui";
 import "@/styles/globals.css";
 
-/**
- * Site-wide 404 for any URL that matches no route. It sits outside the [lang] layout, so it can't
- * know the visitor's language: it shows English and Hebrew side by side, each with a link home.
- */
+/** Site-wide 404 for any URL that matches no route (it sits outside the [lang] layout). */
 
 const display = localFont({
   src: [{ path: "../fonts/barlow-condensed-latin-700-normal.woff2", weight: "700" }],
@@ -17,21 +13,17 @@ const display = localFont({
   fallback: ["Arial Narrow", "sans-serif"],
 });
 const sans = localFont({ src: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-sans-face", display: "swap" });
-const hebrew = localFont({ src: "../fonts/heebo-hebrew-wght-normal.woff2", weight: "100 900", variable: "--font-hebrew", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Page not found | MIA Robotics",
   robots: { index: false, follow: false },
 };
 
-const langs = [
-  { code: "en", dir: "ltr", t: en.notFound, home: "/en" },
-  { code: "he", dir: "rtl", t: he.notFound, home: "/he" },
-] as const;
+const langs = [{ code: "en", dir: "ltr", t: en.notFound, home: "/en" }] as const;
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${hebrew.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <main className="nf">
           <span className="final__lines" aria-hidden="true" />

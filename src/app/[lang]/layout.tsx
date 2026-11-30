@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { getDict } from "@/content";
 import { site } from "@/content/site";
 import { dir, isLocale, locales } from "@/lib/i18n";
+import { Analytics } from "@vercel/analytics/next";
 import "@/styles/globals.css";
 
 // Self-hosted fonts (Barlow Condensed, DM Sans, Heebo — SIL Open Font License).
@@ -19,7 +20,6 @@ const display = localFont({
   fallback: ["Arial Narrow", "sans-serif"],
 });
 const sans = localFont({ src: "../../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", variable: "--font-sans-face", display: "swap" });
-const hebrew = localFont({ src: "../../fonts/heebo-hebrew-wght-normal.woff2", weight: "100 900", variable: "--font-hebrew", display: "swap", preload: false });
 
 export const viewport: Viewport = { themeColor: "#030607", colorScheme: "dark" };
 export const dynamicParams = false;
@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDict(lang);
-  const fontVars = `${display.variable} ${sans.variable}${lang === "he" ? ` ${hebrew.variable}` : ""}`;
+  const fontVars = `${display.variable} ${sans.variable}`;
   const orgLd = { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url };
 
   return (
@@ -40,9 +40,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
         <Header locale={lang} t={t.nav} />
-        {lang === "he" && !site.hebrewApproved && <div className="draft-banner" role="note">{t.draftNotice}</div>}
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={lang} t={t.footer} nav={t.nav} />
+        {site.analyticsApproved && <Analytics />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </body>
     </html>

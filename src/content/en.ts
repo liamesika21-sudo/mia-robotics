@@ -19,6 +19,10 @@ const en = {
       description:
         "MIA Robotics builds compact electric ground mobility platforms for defense, security and civilian field operations. Part of the MIA Dynamics group.",
     },
+    privacy: {
+      title: "Privacy Policy | MIA Robotics",
+      description: "How MIA Robotics collects, uses and protects the personal information you share through this website.",
+    },
     contact: {
       title: "Contact | Request a MIA R demo",
       description: "Tell us about your mission. Request a live demonstration of MIA R or the full datasheet.",
@@ -53,7 +57,7 @@ const en = {
   },
 
   challenge: {
-    title: ["Heavy mission", "equipment still moves", "on people's backs."],
+    title: ["Heavy loads.", "Hard ground.", "No extra hands."],
     accentFrom: 2,
     body: "Ground missions need a robot that can carry real payloads across terrain where wheels usually fail, without putting a team at risk.",
     imageAlt: "The black MIA R robot, studio view",
@@ -114,21 +118,19 @@ const en = {
     loadedAlt: "MIA R carrying a stacked payload",
   },
 
+  technology: {
+    title: ["The", "technology."],
+    accentFrom: 1,
+    videoLabel: "Studio film of the MIA R components",
+    imageAlt: "MIA R, studio view from the rear",
+  },
+
+  /** Home page cards: same structure, images and statuses as the Platform configurations. */
   missions: {
     title: ["One platform.", "Any mission."],
     accentFrom: 1,
-    side: "A modular ground mobility layer for critical field tasks, with flexibility for different operational environments.",
-    items: [
-      { n: "01", t: "Payload mobility", img: "/images/mission-02.webp", alt: "MIA R carrying a mission payload" },
-      { n: "02", t: "Casualty evacuation", img: "/images/mission-03.webp", alt: "MIA R configured to evacuate a casualty" },
-      { n: "03", t: "Patrol and security", img: "/images/mission-04.webp", alt: "MIA R on a patrol and security mission" },
-      { n: "04", t: "Area reconnaissance", img: "/images/mission-06.webp", alt: "MIA R on an area reconnaissance mission" },
-      { n: "05", t: "Infrastructure inspection", img: "/images/mission-infrastructure.webp", alt: "MIA R with a camera mast inspecting an electrical substation" },
-      { n: "06", t: "Wildfire support", img: "/images/mission-wildfire.webp", alt: "MIA R carrying firefighting equipment beside a wildfire crew" },
-    ],
     civilian: "Agriculture, construction, campus logistics, search and rescue.",
     civilianLead: "Also for civilian work:",
-    notice: "Images are for illustration purposes only. Availability and configurations are subject to confirmation.",
   },
 
   backed: {
@@ -179,7 +181,7 @@ const en = {
         { n: "01", t: "Front and rear steering", d: "Both axles steer for tighter turns and narrow paths." },
         { n: "02", t: "Adaptive tilt system", d: "Keeps the top platform level on uneven terrain." },
         { n: "03", t: "Anti roll stability", d: "Designed for stability on steep slopes." },
-        { n: "04", t: "Swappable batteries", d: "Removable batteries with external charging for continuous operation." },
+        { n: "04", t: "Swappable batteries", d: "Removable batteries for continuous operation." },
         { n: "05", t: "Lightweight architecture", d: "Optimized design for performance and easy transport." },
         { n: "06", t: "Terrain maneuverability", d: "Built for demanding ground where wheels usually struggle." },
       ],
@@ -252,6 +254,7 @@ const en = {
       updates: "Keep me updated on MIA Robotics news",
       submit: "Request a demo",
       submitNeutral: "Send request",
+      investorsTopic: "Investor relations enquiry",
       sending: "Sending…",
       success: "Thanks, our team will get back to you shortly.",
       areas: [
@@ -276,7 +279,76 @@ const en = {
       },
       privacy:
         "We use your details to respond to your request. If you ticked the box, we will also send you occasional MIA Robotics updates. You can unsubscribe at any time.",
+      privacyLink: "Privacy Policy",
     },
+  },
+
+  /**
+   * DRAFT for Ron's approval (email 29 Nov 2026). Bracketed items need the client's details.
+   * Written against what the site actually does: the request form, optional news consent, lead storage,
+   * email delivery, cookieless visit statistics and the click to play YouTube film.
+   */
+  privacy: {
+    title: ["Privacy", "policy."],
+    accentFrom: 1,
+    updated: "Last updated: [date of approval]",
+    intro:
+      "This policy explains what personal information MIA Robotics collects through this website, why we collect it, how we use and protect it, and the choices you have.",
+    sections: [
+      {
+        h: "Who we are",
+        p: [
+          "This website is operated by MIA Robotics, a MIA Dynamics company ([company legal name, registration number and address]). MIA Robotics is responsible for the personal information described in this policy.",
+        ],
+      },
+      {
+        h: "What we collect",
+        p: [
+          "When you send a request through our form: your full name, organization, email address, area of use, and, if you choose to give them, your phone number and message. We also record whether you asked for the datasheet and the time of your request.",
+          "If you tick \u201cKeep me updated on MIA Robotics news\u201d, we record your consent and the date and time you gave it. The box is never ticked in advance.",
+          "When you browse the site, we measure visits with Vercel Web Analytics. It does not use cookies and does not identify you personally. It counts page views and general information such as country, device type and the page you came from.",
+        ],
+      },
+      {
+        h: "How we use it",
+        p: [
+          "We use your details to respond to your request, arrange a demonstration, send you the datasheet when you ask for it, and handle investor enquiries.",
+          "If you agreed to receive updates, we may send you occasional news about MIA Robotics. Every update includes a way to unsubscribe.",
+          "We use anonymous visit statistics to understand how the site is used and to improve it. We do not sell your personal information or use it for third party advertising.",
+        ],
+      },
+      {
+        h: "Who we share it with",
+        p: [
+          "Your request is delivered by email to the relevant MIA Robotics team. We use trusted service providers to run the site: Vercel (hosting and visit statistics), Resend (email delivery) and Upstash (secure storage of requests). They process information only on our behalf.",
+          "The product film is embedded from YouTube in privacy enhanced mode. It loads only when you press play; from that point YouTube\u2019s own privacy policy applies.",
+          "Some of these providers store data outside Israel, including in the United States. We rely on their contractual and security commitments to protect it.",
+        ],
+      },
+      {
+        h: "How long we keep it",
+        p: [
+          "We keep requests for as long as we need them to handle the request and any business relationship that follows, and no longer than [24 months] after our last contact, unless the law requires otherwise. If you unsubscribe from updates, we stop sending them right away.",
+        ],
+      },
+      {
+        h: "Your rights",
+        p: [
+          "You can ask to see the personal information we hold about you, ask us to correct or delete it, and withdraw your consent to updates at any time. Write to [privacy contact email] and we will respond within a reasonable time.",
+          "If you believe your information was handled improperly, you may also contact the Israeli Privacy Protection Authority.",
+        ],
+      },
+      {
+        h: "Security",
+        p: [
+          "The site is served over an encrypted connection, the form is protected against automated abuse, and access to stored requests is restricted to authorized MIA Robotics staff.",
+        ],
+      },
+      {
+        h: "Changes to this policy",
+        p: ["We may update this policy from time to time. The date at the top shows when it last changed."],
+      },
+    ],
   },
 
   footer: {
@@ -284,6 +356,7 @@ const en = {
     navigate: "Navigate",
     connect: "Connect",
     datasheet: "Datasheet",
+    privacy: "Privacy Policy",
     rights: "MIA Robotics. All rights reserved.",
   },
 

@@ -66,18 +66,29 @@ export async function POST(req: NextRequest) {
     message: clean(body.message, 4000),
     datasheet: body.datasheet === true,
     updates: body.updates === true,
+    topic: body.topic === "investors" ? "investors" : "demo",
   };
   const fields = validateContact(input);
   if (Object.keys(fields).length) return NextResponse.json({ ok: false, error: "invalid", fields }, { status: 422 });
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    console.error("[contact] Delivery is not configured (RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL).");
+  const { RESEND_API_KEY, CONTACT_FROM_EMAIL } = process.env;
+  const isInvestor = input.topic === "investors";
+  // Recipients (client, 29 Nov 2026): demo and general requests to Raz, investor relations to Yaniv.
+  // CONTACT_TO_EMAIL / INVESTORS_TO_EMAIL override these without a code change.
+  const recipients = (isInvestor
+    ? process.env.INVESTORS_TO_EMAIL || "yaniv.h@miadynamics.com"
+    : process.env.CONTACT_TO_EMAIL || "raz@miadynamics.com"
+  )
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (!RESEND_API_KEY || !CONTACT_FROM_EMAIL) {
+    console.error("[contact] Delivery is not configured (RESEND_API_KEY / CONTACT_FROM_EMAIL).");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
-  const area = AREA_LABEL_EN[input.area as AreaKey];
-  const lang = body.locale === "he" ? "he" : "en";
+  const area = isInvestor ? "Investor relations" : AREA_LABEL_EN[input.area as AreaKey];
+  const lang = "en" as const;
   const locale = lang.toUpperCase();
   const now = new Date().toISOString();
 
@@ -89,7 +100,7 @@ export async function POST(req: NextRequest) {
     organization: input.organization,
     email: input.email,
     phone: input.phone || "",
-    area: input.area,
+    area: isInvestor ? "investors" : input.area,
     datasheet: !!input.datasheet,
     message: input.message || "",
     locale: lang,
@@ -107,7 +118,9 @@ export async function POST(req: NextRequest) {
       stored = "FAILED: add this request to the list manually";
     }
   }
-  const subject = `${input.datasheet ? "Demo + datasheet request" : "Demo request"} — ${input.organization} (${area})`;
+  const subject = isInvestor
+    ? `Investor enquiry — ${input.organization}`
+    : `${input.datasheet ? "Demo + datasheet request" : "Demo request"} — ${input.organization} (${area})`;
   const rows: [string, string][] = [
     ["Name", input.name],
     ["Organization", input.organization],
@@ -131,7 +144,7 @@ export async function POST(req: NextRequest) {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: CONTACT_FROM_EMAIL,
-        to: CONTACT_TO_EMAIL.split(",").map((s) => s.trim()),
+        to: recipients,
         reply_to: input.email,
         subject,
         html,

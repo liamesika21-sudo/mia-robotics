@@ -7,7 +7,8 @@ import CinematicHero from "@/components/CinematicHero";
 import ProductVideoSection from "@/components/ProductVideoSection";
 import AdaptiveTiltExplainer from "@/components/AdaptiveTiltExplainer";
 import SteeringComparison from "@/components/SteeringComparison";
-import { BackedSection, ChallengeSection, FinalCTA, MissionApplicationsGrid, SteeringSection, TechnologyCapabilities } from "@/components/sections";
+import { BackedSection, ChallengeSection, FinalCTA, ProductConfigurations, SteeringSection, TechnologyCapabilities } from "@/components/sections";
+import TechnologySection from "@/components/TechnologySection";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -36,7 +37,12 @@ export default async function Home({ params }: Props) {
         />
       </SteeringSection>
       <TechnologyCapabilities t={t.platform.capabilities} />
-      <MissionApplicationsGrid t={t.missions} />
+      <TechnologySection t={t.technology} />
+      <ProductConfigurations
+        t={t.platform.configs}
+        heading={{ title: t.missions.title, accentFrom: t.missions.accentFrom }}
+        civilian={{ lead: t.missions.civilianLead, text: t.missions.civilian }}
+      />
       <BackedSection t={t.backed} />
       <FinalCTA t={t.finalCta} cta={t.common.requestDemo} ctaHref={demo} />
     </>

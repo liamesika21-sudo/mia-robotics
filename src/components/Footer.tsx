@@ -2,6 +2,7 @@ import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import type { Dict } from "@/content";
 import { Logo } from "./ui";
+import { site } from "@/content/site";
 
 export default function Footer({ locale, t, nav }: { locale: Locale; t: Dict["footer"]; nav: Dict["nav"] }) {
   const year = new Date().getFullYear();
@@ -26,6 +27,7 @@ export default function Footer({ locale, t, nav }: { locale: Locale; t: Dict["fo
             <h2 className="site-footer__h">{t.connect}</h2>
             <ul>
               <li><Link href={href(locale, "contact", "request=datasheet")}>{t.datasheet}</Link></li>
+              {site.privacyApproved && <li><Link href={href(locale, "privacy")}>{t.privacy}</Link></li>}
             </ul>
           </div>
         </div>

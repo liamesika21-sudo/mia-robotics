@@ -37,7 +37,7 @@ export default async function Home({ params }: Props) {
         />
       </SteeringSection>
       <TechnologyCapabilities t={t.platform.capabilities} />
-      <TechnologySection t={t.technology} />
+      {site.technologySectionPublic && <TechnologySection t={t.technology} />}
       <ProductConfigurations
         t={t.platform.configs}
         heading={{ title: t.missions.title, accentFrom: t.missions.accentFrom }}

@@ -55,5 +55,8 @@ export const site = {
    */
   platformPublic: false,
 
+  /** Home "The technology" section. Hidden until the client's studio film arrives. */
+  technologySectionPublic: false,
+
   investorsEmail: process.env.NEXT_PUBLIC_INVESTORS_EMAIL || "",
 };

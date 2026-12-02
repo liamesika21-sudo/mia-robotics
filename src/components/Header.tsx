@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { href, type Locale, type PageKey } from "@/lib/i18n";
 import type { Dict } from "@/content";
 import { Arrow, Logo } from "./ui";
+import { site } from "@/content/site";
 
-const pages = ["home", "platform", "company", "contact"] as const;
+const pages = (site.platformPublic ? ["home", "platform", "company", "contact"] : ["home", "company", "contact"]) as readonly ("home" | "platform" | "company" | "contact")[];
 
 export default function Header({ locale, t }: { locale: Locale; t: Dict["nav"] }) {
   const pathname = usePathname() || `/${locale}`;

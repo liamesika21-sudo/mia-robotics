@@ -26,10 +26,28 @@ export default async function CompanyPage({ params }: Props) {
   return (
     <>
       <section className="section section--black c-hero" aria-labelledby="c-hero-title">
-        <span className="c-hero__type" aria-hidden="true" dir="ltr">MIA</span>
         <span className="final__lines" aria-hidden="true" />
         <div className="container c-hero__inner">
-          <Title as="h1" lines={C.hero.title} accentFrom={C.hero.accentFrom} className="display--hero" id="c-hero-title" />
+          <div className="c-hero__main">
+            <p className="kicker c-hero__kicker">{C.hero.kicker}</p>
+            <Title as="h1" lines={C.hero.title} accentFrom={C.hero.accentFrom} className="display--hero" id="c-hero-title" />
+            <p className="lead c-hero__lead">{C.hero.lead}</p>
+            <div className="c-hero__group">
+              <DynamicsLogo />
+              <span>{C.hero.groupLine}</span>
+            </div>
+          </div>
+          <dl className="c-hero__facts">
+            {C.hero.facts.map((f, i) => (
+              <div key={f.k} className="c-hero__fact">
+                <dt>
+                  <span>0{i + 1}</span>
+                  {f.k}
+                </dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -51,21 +69,17 @@ export default async function CompanyPage({ params }: Props) {
           <Reveal>
             <Title lines={C.group.title} accentFrom={C.group.accentFrom} id="group-title" />
           </Reveal>
-          <Reveal className="relation" delay={100}>
-            <div className="relation__node">
+          <Reveal className="lockup" delay={100}>
+            <div className="lockup__item">
+              <span className="lockup__role">{C.group.parentRole}</span>
               <DynamicsLogo />
-              <span>{C.group.parentRole}</span>
             </div>
-            <div className="relation__link" aria-hidden="true">
-              <span />
-            </div>
-            <div className="relation__node relation__node--child">
+            <span className="lockup__divider" aria-hidden="true" />
+            <div className="lockup__item">
+              <span className="lockup__role lockup__role--accent">{C.group.childRole}</span>
               <Logo />
-              <span>{C.group.childRole}</span>
             </div>
-          </Reveal>
-          <Reveal className="group__body">
-            <p className="lead">{C.group.body}</p>
+            <p className="lockup__body">{C.group.body}</p>
           </Reveal>
         </div>
       </section>

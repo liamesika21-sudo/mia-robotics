@@ -191,7 +191,7 @@ const en = {
       accentFrom: 1,
       items: [
         { t: "Cargo and logistics", s: "Available today", k: "available" },
-        { t: "Patrol and security, sensor mast", s: "In development", k: "dev" },
+        { t: "Patrol and security, customizable for any site", s: "In development", k: "dev" },
         { t: "Casualty evacuation", s: "In development", k: "dev" },
         { t: "Custom mission payload", s: "On request", k: "request" },
       ],
@@ -206,7 +206,18 @@ const en = {
   },
 
   company: {
-    hero: { title: ["Engineering", "what's next."], accentFrom: 1 },
+    hero: {
+      kicker: "A MIA Dynamics company",
+      title: ["Engineering", "what's next."],
+      accentFrom: 1,
+      lead: "Our mission is to take the heaviest loads off the people in the field, on the ground where wheels usually fail.",
+      groupLine: "Part of the MIA Dynamics group",
+      facts: [
+        { k: "What we build", v: "Compact electric ground robots that carry real payloads." },
+        { k: "Who it's for", v: "Defense, security and civilian field teams." },
+        { k: "How we build", v: "On the manufacturing and mobility engineering of MIA Dynamics." },
+      ],
+    },
     about: {
       title: ["MIA", "Robotics."],
       accentFrom: 1,

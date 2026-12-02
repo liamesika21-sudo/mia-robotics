@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDict } from "@/content";
+import { site } from "@/content/site";
 import { href, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
@@ -13,7 +14,8 @@ type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  return pageMetadata((isLocale(lang) ? lang : "en") as Locale, "platform");
+  const meta = pageMetadata((isLocale(lang) ? lang : "en") as Locale, "platform");
+  return site.platformPublic ? meta : { ...meta, robots: { index: false, follow: false } };
 }
 
 export default async function PlatformPage({ params }: Props) {

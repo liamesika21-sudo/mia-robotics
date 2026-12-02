@@ -48,5 +48,12 @@ export const site = {
   /** Parent company site (opened from the MIA Dynamics logo). */
   dynamicsUrl: "https://miadynamics.com/",
 
+  /**
+   * Platform page visibility. While false it is hidden from visitors: not in the menu or footer,
+   * not linked from other pages, not in the sitemap, and noindex. The page itself still exists
+   * at /en/platform for internal review.
+   */
+  platformPublic: false,
+
   investorsEmail: process.env.NEXT_PUBLIC_INVESTORS_EMAIL || "",
 };

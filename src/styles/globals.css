@@ -1978,6 +1978,27 @@ main:focus {
 .config__body {
   padding: 22px 22px 26px;
 }
+/* Status tag on the image */
+.config__tag {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 14px;
+  z-index: 1;
+  padding: 6px 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #fff;
+  background: rgba(3, 6, 7, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.config__tag--available {
+  color: #001012;
+  background: var(--accent);
+}
 .config__t {
   font-family: var(--font-display);
   font-weight: 700;
@@ -3027,4 +3048,171 @@ main:focus {
   margin-bottom: 12px;
   line-height: 1.7;
   max-width: 70ch;
+}
+
+
+/* ---------- Company hero: mission + facts ---------- */
+.c-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 25%, rgba(0, 213, 204, 0.2), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 100%, rgba(0, 150, 143, 0.14), transparent 70%),
+    linear-gradient(160deg, #071214 0%, #030607 55%, #041011 100%);
+}
+.c-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/contours.svg") center / cover no-repeat;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 85% 85% at 70% 40%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 70% 40%, #000 30%, transparent 85%);
+  pointer-events: none;
+}
+
+.c-hero .c-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 40px clamp(32px, 6vw, 110px);
+  align-items: end;
+}
+.c-hero__kicker {
+  margin: 0 0 18px;
+  color: var(--accent);
+}
+.c-hero__lead {
+  margin-top: 26px;
+  max-width: 30em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.c-hero__group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+  max-width: 34em;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.c-hero__group .dyn-logo img {
+  height: 42px;
+}
+.c-hero__facts {
+  margin: 0;
+  border-top: 1px solid var(--line-dark);
+}
+.c-hero__fact {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.c-hero__fact dt {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.c-hero__fact dt span {
+  font-family: var(--font-display-face), sans-serif;
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.c-hero__fact dd {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: #fff;
+}
+@media (max-width: 960px) {
+  .c-hero .c-hero__inner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .c-hero__group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* ---------- Company: group lockup (replaces the box + arrow diagram) ---------- */
+
+.lockup {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  align-items: start;
+  gap: 0 clamp(28px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(28px, 3.5vw, 44px) 0;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+.lockup__item {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.lockup__role {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.lockup__role--accent {
+  color: var(--accent);
+}
+.lockup__item .dyn-logo img {
+  height: 52px;
+}
+.lockup__item .logo-img {
+  height: 34px;
+}
+.lockup__divider {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+.lockup__body {
+  max-width: 34em;
+  justify-self: end;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.7;
+  color: var(--text-2);
+}
+@media (max-width: 1100px) {
+  .lockup {
+    grid-template-columns: auto auto 1fr;
+  }
+  .lockup__body {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 560px) {
+  .lockup {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .lockup__divider {
+    width: 48px;
+    height: 1px;
+    align-self: auto;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  .lockup__body {
+    margin-top: 6px;
+  }
 }

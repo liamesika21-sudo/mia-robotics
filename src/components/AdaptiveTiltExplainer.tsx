@@ -39,10 +39,14 @@ export default function AdaptiveTiltExplainer({ t, cta, ctaHref }: { t: Dict["ti
                 </li>
               ))}
             </ol>
-            <span className="rule-accent" aria-hidden="true" />
-            <Button href={ctaHref} variant="text">
-              {cta}
-            </Button>
+            {ctaHref && (
+              <>
+                <span className="rule-accent" aria-hidden="true" />
+                <Button href={ctaHref} variant="text">
+                  {cta}
+                </Button>
+              </>
+            )}
           </div>
 
           <div className="tilt__visuals">

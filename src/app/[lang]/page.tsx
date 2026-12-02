@@ -30,8 +30,8 @@ export default async function Home({ params }: Props) {
       <CinematicHero t={t.hero} common={t.common} demoHref={demo} />
       <ChallengeSection t={t.challenge} />
       <ProductVideoSection t={t.film} youtubeId={site.youtubeId} locale={locale} ctaLabel={t.common.requestDemo} ctaHref={demo} />
-      <AdaptiveTiltExplainer t={t.tilt} cta={t.common.explorePlatform} ctaHref={href(locale, "platform")} />
-      <SteeringSection t={s} cta={t.common.seeHowItMoves} ctaHref={`${href(locale, "platform")}#maneuver`}>
+      <AdaptiveTiltExplainer t={t.tilt} cta={t.common.explorePlatform} ctaHref={site.platformPublic ? href(locale, "platform") : ""} />
+      <SteeringSection t={s} cta={t.common.seeHowItMoves} ctaHref={site.platformPublic ? `${href(locale, "platform")}#maneuver` : ""}>
         <SteeringComparison
           labels={{ standard: s.standard, mia: s.mia, radius: s.radius, robot: s.robot, scale: s.scale, replay: s.replay, title: s.svgTitle }}
         />

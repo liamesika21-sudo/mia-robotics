@@ -18,7 +18,7 @@ export default function Footer({ locale, t, nav }: { locale: Locale; t: Dict["fo
             <h2 className="site-footer__h">{t.navigate}</h2>
             <ul>
               <li><Link href={href(locale, "home")}>{nav.home}</Link></li>
-              <li><Link href={href(locale, "platform")}>{nav.platform}</Link></li>
+              {site.platformPublic && <li><Link href={href(locale, "platform")}>{nav.platform}</Link></li>}
               <li><Link href={href(locale, "company")}>{nav.company}</Link></li>
               <li><Link href={href(locale, "contact")}>{nav.contact}</Link></li>
             </ul>

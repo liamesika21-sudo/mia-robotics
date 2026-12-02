@@ -47,10 +47,14 @@ export function SteeringSection({
           <Title lines={t.title} accentFrom={t.accentFrom} id="steering-title" />
           <p className="body-l">{t.body}</p>
           <p className="highlight">{t.highlight}</p>
-          <span className="rule-accent" aria-hidden="true" />
-          <Button href={ctaHref} variant="text">
-            {cta}
-          </Button>
+          {ctaHref && (
+            <>
+              <span className="rule-accent" aria-hidden="true" />
+              <Button href={ctaHref} variant="text">
+                {cta}
+              </Button>
+            </>
+          )}
         </Reveal>
         <Reveal className="diagram diagram--light diagram--circles" delay={120}>
           <span className="diagram__corner" aria-hidden="true" />
@@ -221,7 +225,7 @@ export function ProductConfigurations({
 }) {
   const h = heading || t;
   return (
-    <section className="section section--light configs" aria-labelledby="configs-title">
+    <section className="section section--light configs" id="configurations" aria-labelledby="configs-title">
       <div className="container">
         <Reveal>
           <Title lines={h.title} accentFrom={h.accentFrom} id="configs-title" />
@@ -231,12 +235,9 @@ export function ProductConfigurations({
             <Reveal as="li" key={c.t} className="config" delay={i * 80}>
               <div className="config__img">
                 <Image src={configImages[i]} alt={`MIA R, ${c.t.toLowerCase()} configuration`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <span className={`config__tag config__tag--${c.k}`}>{c.s}</span>
               </div>
               <div className="config__body">
-                <span className={`status status--${c.k}`}>
-                  <i aria-hidden="true" />
-                  {c.s}
-                </span>
                 <h3 className="config__t">{c.t}</h3>
               </div>
             </Reveal>

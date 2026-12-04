@@ -118,13 +118,6 @@ const en = {
     loadedAlt: "MIA R carrying a stacked payload",
   },
 
-  technology: {
-    title: ["The", "technology."],
-    accentFrom: 1,
-    videoLabel: "Studio film of the MIA R components",
-    imageAlt: "MIA R, studio view from the rear",
-  },
-
   /** Home page cards: same structure, images and statuses as the Platform configurations. */
   missions: {
     title: ["One platform.", "Any mission."],
@@ -136,7 +129,12 @@ const en = {
   backed: {
     title: ["Backed by", "MIA Dynamics."],
     accentFrom: 1,
-    body: "MIA Robotics is part of the MIA Dynamics group. It builds on the group's serial manufacturing experience, its know how in compact micro mobility vehicles and its patented tilt technology.",
+    body: "MIA Robotics is a wholly owned subsidiary of MIA Dynamics Motors (TASE: MIA). MIA R runs on the group\u2019s patented tilting suspension. First built for the road, now built for the field.",
+    points: [
+      { n: "01", t: "4 granted patents.", d: "US and Israel." },
+      { n: "02", t: "Publicly traded.", d: "Tel Aviv Stock Exchange." },
+      { n: "03", t: "Built at scale.", d: "Thousands of MIA FOUR vehicles manufactured." },
+    ],
   },
 
   finalCta: {
@@ -234,7 +232,6 @@ const en = {
       childRole: "Field robotics",
       body: "MIA Robotics draws on the group's mobility engineering for compact vehicles, its industrial production experience and its tilt system technology and related intellectual property.",
     },
-    team: { title: ["The team", "behind MIA R."], accentFrom: 1 },
     investors: {
       label: "Investors",
       title: ["Investor", "relations."],

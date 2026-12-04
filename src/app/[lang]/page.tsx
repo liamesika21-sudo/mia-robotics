@@ -8,7 +8,6 @@ import ProductVideoSection from "@/components/ProductVideoSection";
 import AdaptiveTiltExplainer from "@/components/AdaptiveTiltExplainer";
 import SteeringComparison from "@/components/SteeringComparison";
 import { BackedSection, ChallengeSection, FinalCTA, ProductConfigurations, SteeringSection, TechnologyCapabilities } from "@/components/sections";
-import TechnologySection from "@/components/TechnologySection";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -37,7 +36,6 @@ export default async function Home({ params }: Props) {
         />
       </SteeringSection>
       <TechnologyCapabilities t={t.platform.capabilities} />
-      {site.technologySectionPublic && <TechnologySection t={t.technology} />}
       <ProductConfigurations
         t={t.platform.configs}
         heading={{ title: t.missions.title, accentFrom: t.missions.accentFrom }}

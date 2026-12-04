@@ -65,14 +65,11 @@ Content that needs client approval stays hidden until a switch is flipped:
 | `privacyApproved` | The Privacy Policy page exists but is `noindex`, not in the sitemap and not linked from the footer or form. |
 | `analyticsApproved` | Vercel Web Analytics is not loaded and no form events are recorded. |
 | `specsApproved` | The specifications section renders **nothing**: no markup, no data in the page source. |
-| `teamApproved` | The team grid is not rendered. It also needs every member to have an approved photo. |
 
 ## How to update content
 
 - **All copy:** `src/content/en.ts`.
-- **The technology film:** put Amit's file in `public/video/` and set `technologyVideo` in `src/content/site.ts`.
 - **Technical specifications:** add approved rows to `src/content/specs.ts`, then set `specsApproved: true`.
-- **Team:** add members (name, role, photo path in `/public/images/team/…`) to `src/content/team.ts`, then set `teamApproved: true`.
 - **Full product film:** change `youtubeId` in `src/content/site.ts`.
 - **Hero loop:** replace the files in `public/video/` and keep the names:
   - `hero-1280.mp4` and `hero-1280.webm` (desktop), `hero-854.mp4` (mobile)
@@ -98,7 +95,7 @@ src/
                          AdaptiveTiltExplainer + TiltDiagram, SteeringComparison,
                          sections.tsx (Challenge, Missions, Backed, Final CTA, Platform/Company blocks),
                          DemoRequestForm, Footer, Reveal
-  content/               en.ts, site.ts (switches), specs.ts, team.ts
+  content/               en.ts, site.ts (switches), specs.ts
   lib/                   i18n, SEO metadata, contact schema, scroll hooks
   styles/globals.css     tokens + all styles (logical properties for RTL)
 ```

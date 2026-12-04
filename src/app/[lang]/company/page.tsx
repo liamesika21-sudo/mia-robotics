@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getDict } from "@/content";
-import { site } from "@/content/site";
 import { href, isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import { Button, DynamicsLogo, Logo, Title } from "@/components/ui";
-import { TeamGrid } from "@/components/sections";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -84,9 +82,7 @@ export default async function CompanyPage({ params }: Props) {
         </div>
       </section>
 
-      <TeamGrid t={C.team} locale={locale} />
-
-      <section className={`section ${site.teamApproved ? "section--black" : "section--light"} investors`} aria-labelledby="inv-title">
+      <section className="section section--light investors" aria-labelledby="inv-title">
         <div className="container investors__inner">
           <Reveal>
             <Title lines={C.investors.title} accentFrom={C.investors.accentFrom} id="inv-title" />

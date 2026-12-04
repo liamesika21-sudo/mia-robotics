@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { Dict } from "@/content";
 import { site } from "@/content/site";
 import { specs } from "@/content/specs";
-import { team } from "@/content/team";
 import type { Locale } from "@/lib/i18n";
 import Reveal from "./Reveal";
 import BalanceVideo from "./BalanceVideo";
@@ -102,6 +101,16 @@ export function BackedSection({ t }: { t: Dict["backed"] }) {
         <Reveal className="backed__copy" delay={120}>
           <p className="lead">{t.body}</p>
           <DynamicsLogo />
+        </Reveal>
+        <Reveal as="ol" className="backed__points" delay={180}>
+          {t.points.map((p) => (
+            <li key={p.n} className="backed__point">
+              <span className="backed__n">{p.n}</span>
+              <p>
+                <b>{p.t}</b> {p.d}
+              </p>
+            </li>
+          ))}
         </Reveal>
       </div>
     </section>
@@ -293,25 +302,3 @@ export function DatasheetCTA({ t, cta, ctaHref }: { t: Dict["platform"]["datashe
 
 /* ───────── Company ───────── */
 
-export function TeamGrid({ t, locale }: { t: Dict["company"]["team"]; locale: Locale }) {
-  const ready = site.teamApproved && team.length > 0 && team.every((m) => m.photo);
-  if (!ready) return null;
-  return (
-    <section className="section section--light team" aria-labelledby="team-title">
-      <div className="container">
-        <Title lines={t.title} accentFrom={t.accentFrom} id="team-title" />
-        <ul className="team__grid">
-          {team.map((m) => (
-            <li key={m.name.en} className="member">
-              <div className="member__img">
-                <Image src={m.photo} alt={m.name[locale]} fill sizes="(max-width: 700px) 50vw, 33vw" />
-              </div>
-              <h3>{m.name[locale]}</h3>
-              <p>{m.role[locale]}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}

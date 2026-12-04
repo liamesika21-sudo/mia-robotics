@@ -13,8 +13,6 @@ export const site = {
   /** Technical specifications stay completely out of the HTML until approved (see content/specs.ts). */
   specsApproved: false,
 
-  /** Team grid stays hidden until names, roles AND approved photos exist (see content/team.ts). */
-  teamApproved: false,
 
   /**
    * Official logo files. Leave null to use the temporary text wordmark.
@@ -31,11 +29,6 @@ export const site = {
   /** Public contact email shown in the closing "See it in the field" section. Empty = not shown. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
 
-  /**
-   * Home "The technology": Amit's studio film of the robot's components. While null, a studio still is shown.
-   * Example: { src: "/video/technology-1280.mp4", poster: "/images/technology-poster.webp" }
-   */
-  technologyVideo: null as null | { src: string; poster?: string },
 
   /**
    * Privacy policy and visit/lead measurement. Ron approves both before they go live (email 29 Nov).
@@ -55,8 +48,6 @@ export const site = {
    */
   platformPublic: false,
 
-  /** Home "The technology" section. Hidden until the client's studio film arrives. */
-  technologySectionPublic: false,
 
   investorsEmail: process.env.NEXT_PUBLIC_INVESTORS_EMAIL || "",
 };

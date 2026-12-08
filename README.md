@@ -71,11 +71,7 @@ Content that needs client approval stays hidden until a switch is flipped:
 - **All copy:** `src/content/en.ts`.
 - **Technical specifications:** add approved rows to `src/content/specs.ts`, then set `specsApproved: true`.
 - **Full product film:** change `youtubeId` in `src/content/site.ts`.
-- **Hero loop:** replace the files in `public/video/` and keep the names:
-  - `hero-1280.mp4` and `hero-1280.webm` (desktop), `hero-854.mp4` (mobile)
-  - poster images `public/images/hero-poster.webp` and `hero-poster-960.webp`
-  - Suggested encode (10–20 s, no audio):
-    `ffmpeg -i in.mp4 -an -t 16 -vf scale=1280:-2 -c:v libx264 -crf 30 -preset slow -pix_fmt yuv420p -movflags +faststart hero-1280.mp4`
+- **Hero loop:** `CinematicHero.tsx` serves `public/video/MIA R WEB .mp4` at its original 1920 × 1080 resolution on all screens. For an updated clip, use a new filename because video URLs are cached for one year, and update the source and poster paths in the component. The current poster is `public/images/hero-poster-1080.webp`.
 - **Logo:** put the official SVG in `public/brand/` and set `logo` in `src/content/site.ts`
   (e.g. `{ light: "/brand/mia-robotics.svg", width: 160, height: 28 }`). Until then a text wordmark is shown.
 - **Tilt illustration (front view):** when the client's animation is ready, put it in `public/video/` and set

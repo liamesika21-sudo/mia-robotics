@@ -6,7 +6,6 @@ import { Button } from "./ui";
 
 /**
  * Full-viewport hero with a muted, looping product clip.
- * - Picks a lighter encode on small screens.
  * - Never autoplays for prefers-reduced-motion or Save-Data; the poster stays.
  * - Has a visible pause control (WCAG 2.2.2).
  */
@@ -33,25 +32,7 @@ export default function CinematicHero({
   useEffect(() => {
     const v = video.current;
     if (!enabled || !v) return;
-    const small = window.matchMedia("(max-width: 760px)").matches;
-    const sources = small
-      ? [{ src: "/video/hero-854.mp4", type: "video/mp4" }]
-      : [
-          { src: "/video/hero-1280.webm", type: "video/webm" },
-          { src: "/video/hero-1280.mp4", type: "video/mp4" },
-        ];
-    v.innerHTML = "";
-    sources.forEach((s) => {
-      const el = document.createElement("source");
-      el.src = s.src;
-      el.type = s.type;
-      v.appendChild(el);
-    });
-    v.load();
-    v.play().then(
-      () => setPlaying(true),
-      () => setPlaying(false) // autoplay blocked: poster remains
-    );
+    v.play().catch(() => {});
     // Pause when off-screen to save battery.
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) v.pause();
@@ -66,33 +47,31 @@ export default function CinematicHero({
     if (!v) return;
     if (v.paused) {
       v.dataset.userPaused = "0";
-      v.play().then(() => setPlaying(true)).catch(() => {});
+      v.play().catch(() => {});
     } else {
       v.dataset.userPaused = "1";
       v.pause();
-      setPlaying(false);
     }
   };
 
   return (
     <section className="hero" aria-labelledby="hero-title" data-hero>
       <div className="hero__media">
-        <picture>
-          <source media="(max-width: 760px)" srcSet="/images/hero-poster-960.webp" />
-          <img src="/images/hero-poster.webp" alt="" className="hero__poster" fetchPriority="high" />
-        </picture>
-        <video
-          ref={video}
-          className={`hero__video${playing ? " is-playing" : ""}`}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={t.videoLabel}
-          poster="/images/hero-poster.webp"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        />
+        <div className="hero__footage">
+          <img src="/images/hero-poster-1080.webp" alt="" className="hero__poster" fetchPriority="high" />
+          <video
+            ref={video}
+            className={`hero__video${playing ? " is-playing" : ""}`}
+            src={enabled ? "/video/MIA%20R%20WEB%20.mp4" : undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={t.videoLabel}
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+        </div>
         <div className="hero__shade" aria-hidden="true" />
         <div className="hero__grid" aria-hidden="true" />
       </div>

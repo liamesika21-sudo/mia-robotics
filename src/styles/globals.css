@@ -755,6 +755,7 @@ main:focus {
   isolation: isolate;
 }
 .hero__media,
+.hero__footage,
 .hero__poster,
 .hero__video,
 .hero__shade,
@@ -766,9 +767,6 @@ main:focus {
 }
 .hero__media {
   z-index: -1;
-}
-.hero__media picture {
-  display: contents;
 }
 .hero__poster,
 .hero__video {
@@ -2670,9 +2668,13 @@ main:focus {
   .hero {
     min-height: max(600px, 100svh);
   }
+  .hero__footage {
+    height: min(68%, 540px);
+    mask-image: linear-gradient(#000 72%, transparent);
+  }
   .hero__poster,
   .hero__video {
-    object-position: 58% 50%;
+    object-position: 53% 50%;
   }
   .hero__shade,
   [dir="rtl"] .hero__shade {

@@ -3229,3 +3229,17 @@ main:focus {
     border-top: 1px solid var(--line-dark);
   }
 }
+
+/* Closing "See it in the field": a shorter section (4 Dec 2026) */
+.final.final--media {
+  padding-block: clamp(72px, 8vw, 120px);
+}
+.final--media .final__media img {
+  aspect-ratio: 5 / 4;
+  object-position: center 75%;
+}
+@media (max-width: 900px) {
+  .final.final--media {
+    padding-block: clamp(64px, 12vw, 96px);
+  }
+}

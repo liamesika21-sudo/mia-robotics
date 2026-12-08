@@ -27,7 +27,8 @@ export const site = {
   tiltIllustration: null as null | { src: string; poster?: string },
 
   /** Public contact email shown in the closing "See it in the field" section. Empty = not shown. */
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  // Temporary (Dec 2026): Ron's address until the contact@ mailbox is ready. Replace here or set NEXT_PUBLIC_CONTACT_EMAIL.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ron@miadynamics.com",
 
 
   /**

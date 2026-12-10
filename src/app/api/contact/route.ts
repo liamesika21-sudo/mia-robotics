@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import nodemailer from "nodemailer";
 import { AREA_LABEL_EN, validateContact, type AreaKey, type ContactInput } from "@/lib/contact";
 import { saveLead, storageConfigured, type Lead } from "@/lib/leads";
 import { getDict } from "@/content";
@@ -8,9 +9,14 @@ import { getDict } from "@/content";
  * - Server-side validation (same schema as the client)
  * - Honeypot + minimum fill time
  * - Per-IP rate limit (in-memory; swap for a shared store such as Upstash/Vercel KV on multi-instance hosting)
- * - Delivers ONLY to the verified recipient (CONTACT_TO_EMAIL) via Resend. No email is sent to the visitor.
+ * - Delivers ONLY to the MIA recipients through the company's own Google Workspace (SMTP with an app password).
+ *   No third-party sender and no DNS changes: mail leaves Google with the domain's existing SPF/DKIM.
+ *   No email is sent to the visitor.
  * - Any delivery failure returns an error — the client never shows a false success.
  */
+
+// nodemailer needs the Node.js runtime (not Edge).
+export const runtime = "nodejs";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -71,7 +77,8 @@ export async function POST(req: NextRequest) {
   const fields = validateContact(input);
   if (Object.keys(fields).length) return NextResponse.json({ ok: false, error: "invalid", fields }, { status: 422 });
 
-  const { RESEND_API_KEY, CONTACT_FROM_EMAIL } = process.env;
+  const { SMTP_USER, SMTP_PASS } = process.env;
+  const fromAddress = process.env.CONTACT_FROM_EMAIL || (SMTP_USER ? `MIA Robotics Website <${SMTP_USER}>` : "");
   const isInvestor = input.topic === "investors";
   // Recipients (client, 29 Nov 2026): demo and general requests to Raz, investor relations to Yaniv.
   // CONTACT_TO_EMAIL / INVESTORS_TO_EMAIL override these without a code change.
@@ -82,8 +89,8 @@ export async function POST(req: NextRequest) {
     .split(",")
     .map((x) => x.trim())
     .filter(Boolean);
-  if (!RESEND_API_KEY || !CONTACT_FROM_EMAIL) {
-    console.error("[contact] Delivery is not configured (RESEND_API_KEY / CONTACT_FROM_EMAIL).");
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error("[contact] Delivery is not configured (SMTP_USER / SMTP_PASS).");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
@@ -139,25 +146,25 @@ export async function POST(req: NextRequest) {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: CONTACT_FROM_EMAIL,
-        to: recipients,
-        reply_to: input.email,
-        subject,
-        html,
-        text,
-      }),
-      signal: AbortSignal.timeout(10_000),
+    const transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: Number(process.env.SMTP_PORT || 465) === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
     });
-    if (!res.ok) {
-      console.error("[contact] Resend error", res.status, await res.text().catch(() => ""));
-      return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
-    }
+    await transport.sendMail({
+      from: fromAddress,
+      to: recipients,
+      replyTo: input.email,
+      subject,
+      html,
+      text,
+    });
   } catch (err) {
-    console.error("[contact] Delivery exception", err);
+    console.error("[contact] SMTP delivery failed", err);
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
   }
 

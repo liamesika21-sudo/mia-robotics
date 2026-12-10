@@ -38,9 +38,9 @@ Hebrew was removed on 30 Nov 2026; every `/he` address redirects permanently to 
 | `NEXT_PUBLIC_SITE_URL` | Production domain, e.g. `https://www.miarobotics.com`. Used for canonical, hreflang, sitemap, OG. If unset on Vercel, the project's production domain is used (`VERCEL_PROJECT_PRODUCTION_URL`). |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Lead storage (Upstash Redis via the Vercel Marketplace). Every request is saved with its news-updates consent (yes/no) and timestamp. |
 | `LEADS_EXPORT_PASSWORD` | Turns on the CSV export (HTTP Basic auth, any username). |
-| `RESEND_API_KEY` | API key from [resend.com](https://resend.com) (the sending domain must be verified there). |
+| `SMTP_USER`, `SMTP_PASS` | Existing Google Workspace mailbox + its App Password. The form sends through the company's own Google account: no third-party sender, no DNS changes. Optional `SMTP_HOST`/`SMTP_PORT` (default `smtp.gmail.com:465`). |
 | `CONTACT_TO_EMAIL` | The verified MIA recipient (comma-separated for several). |
-| `CONTACT_FROM_EMAIL` | Sender on the verified domain, e.g. `MIA Website <web@miarobotics.com>`. |
+| `CONTACT_FROM_EMAIL` | Optional sender; must be `SMTP_USER` or one of its Send-as aliases. |
 | `NEXT_PUBLIC_INVESTORS_EMAIL` | Verified investors address. Empty = the Investors button goes to the contact form. |
 
 ### Leads and the news-updates list
@@ -85,7 +85,7 @@ Content that needs client approval stays hidden until a switch is flipped:
 ```
 src/
   app/[lang]/            layout + 4 pages (statically generated per locale)
-  app/api/contact/       form endpoint (validation, honeypot, timing trap, rate limit, Resend delivery)
+  app/api/contact/       form endpoint (validation, honeypot, timing trap, rate limit, Google Workspace SMTP delivery)
   app/sitemap.ts, robots.ts, icon.svg
   components/            Header, LanguageSwitcher, CinematicHero, ProductVideoSection,
                          AdaptiveTiltExplainer + TiltDiagram, SteeringComparison,

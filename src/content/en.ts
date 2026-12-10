@@ -328,7 +328,7 @@ const en = {
       {
         h: "Who we share it with",
         p: [
-          "Your request is delivered by email to the relevant MIA Robotics team. We use trusted service providers to run the site: Vercel (hosting and visit statistics), Resend (email delivery) and Upstash (secure storage of requests). They process information only on our behalf.",
+          "Your request is delivered by email to the relevant MIA Robotics team. We use trusted service providers to run the site: Vercel (hosting and visit statistics), Google Workspace (email delivery) and Upstash (secure storage of requests). They process information only on our behalf.",
           "The product film is embedded from YouTube in privacy enhanced mode. It loads only when you press play; from that point YouTube\u2019s own privacy policy applies.",
           "Some of these providers store data outside Israel, including in the United States. We rely on their contractual and security commitments to protect it.",
         ],

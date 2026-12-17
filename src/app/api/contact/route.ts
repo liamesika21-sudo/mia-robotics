@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from "next/server";
-import nodemailer from "nodemailer";
 import { AREA_LABEL_EN, validateContact, type AreaKey, type ContactInput } from "@/lib/contact";
 import { saveLead, storageConfigured, type Lead } from "@/lib/leads";
 import { getDict } from "@/content";
@@ -9,13 +8,12 @@ import { getDict } from "@/content";
  * - Server-side validation (same schema as the client)
  * - Honeypot + minimum fill time
  * - Per-IP rate limit (in-memory; swap for a shared store such as Upstash/Vercel KV on multi-instance hosting)
- * - Delivers ONLY to the MIA recipients through the company's own Google Workspace (SMTP with an app password).
- *   No third-party sender and no DNS changes: mail leaves Google with the domain's existing SPF/DKIM.
+ * - Delivers ONLY to the MIA recipients through the company's own Microsoft 365 tenant (Microsoft Graph,
+ *   app-only Mail.Send, OAuth 2.0 client credentials). Sender: the dedicated contact@mia-robotics.com mailbox.
  *   No email is sent to the visitor.
  * - Any delivery failure returns an error — the client never shows a false success.
  */
 
-// nodemailer needs the Node.js runtime (not Edge).
 export const runtime = "nodejs";
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -29,6 +27,27 @@ function rateLimited(ip: string) {
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
   return list.length > MAX_PER_WINDOW;
+}
+
+// App-only access token for Microsoft Graph (OAuth 2.0 client credentials), cached until shortly before expiry.
+let cachedToken: { value: string; expiresAt: number } | null = null;
+async function graphToken(tenant: string, clientId: string, clientSecret: string) {
+  if (cachedToken && Date.now() < cachedToken.expiresAt) return cachedToken.value;
+  const res = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      scope: "https://graph.microsoft.com/.default",
+      grant_type: "client_credentials",
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) throw new Error(`token request failed: ${res.status} ${await res.text().catch(() => "")}`);
+  const json = (await res.json()) as { access_token: string; expires_in: number };
+  cachedToken = { value: json.access_token, expiresAt: Date.now() + (json.expires_in - 300) * 1000 };
+  return cachedToken.value;
 }
 
 const esc = (s: string) =>
@@ -77,8 +96,8 @@ export async function POST(req: NextRequest) {
   const fields = validateContact(input);
   if (Object.keys(fields).length) return NextResponse.json({ ok: false, error: "invalid", fields }, { status: 422 });
 
-  const { SMTP_USER, SMTP_PASS } = process.env;
-  const fromAddress = process.env.CONTACT_FROM_EMAIL || (SMTP_USER ? `MIA Robotics Website <${SMTP_USER}>` : "");
+  const { MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET } = process.env;
+  const sender = process.env.MAIL_SENDER || "contact@mia-robotics.com";
   const isInvestor = input.topic === "investors";
   // Recipients (client, 29 Nov 2026): demo and general requests to Raz, investor relations to Yaniv.
   // CONTACT_TO_EMAIL / INVESTORS_TO_EMAIL override these without a code change.
@@ -89,8 +108,8 @@ export async function POST(req: NextRequest) {
     .split(",")
     .map((x) => x.trim())
     .filter(Boolean);
-  if (!SMTP_USER || !SMTP_PASS) {
-    console.error("[contact] Delivery is not configured (SMTP_USER / SMTP_PASS).");
+  if (!MS_TENANT_ID || !MS_CLIENT_ID || !MS_CLIENT_SECRET) {
+    console.error("[contact] Delivery is not configured (MS_TENANT_ID / MS_CLIENT_ID / MS_CLIENT_SECRET).");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
@@ -143,28 +162,31 @@ export async function POST(req: NextRequest) {
   const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#667;vertical-align:top"><b>${esc(k)}</b></td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
     .join("")}</table>`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
   try {
-    const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.gmail.com",
-      port: Number(process.env.SMTP_PORT || 465),
-      secure: Number(process.env.SMTP_PORT || 465) === 465,
-      auth: { user: SMTP_USER, pass: SMTP_PASS },
-      connectionTimeout: 10_000,
-      greetingTimeout: 10_000,
-      socketTimeout: 15_000,
+    const token = await graphToken(MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET);
+    const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: {
+          subject,
+          body: { contentType: "HTML", content: html },
+          toRecipients: recipients.map((address) => ({ emailAddress: { address } })),
+          replyTo: [{ emailAddress: { address: input.email, name: input.name } }],
+        },
+        saveToSentItems: true,
+      }),
+      signal: AbortSignal.timeout(10_000),
     });
-    await transport.sendMail({
-      from: fromAddress,
-      to: recipients,
-      replyTo: input.email,
-      subject,
-      html,
-      text,
-    });
+    // Graph answers 202 Accepted on success.
+    if (!res.ok) {
+      console.error("[contact] Graph sendMail error", res.status, await res.text().catch(() => ""));
+      if (res.status === 401) cachedToken = null;
+      return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
+    }
   } catch (err) {
-    console.error("[contact] SMTP delivery failed", err);
+    console.error("[contact] Delivery exception", err);
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
   }
 

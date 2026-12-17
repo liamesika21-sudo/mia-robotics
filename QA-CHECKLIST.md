@@ -50,7 +50,7 @@ Status key: **PASS** · **FAIL** · **PENDING** (needs a client input or the pro
 | Cross-origin POST blocked | PASS | `Origin: https://evil.com` → 403 |
 | HTML escaped in the notification email | PASS | Code review (`esc()`) |
 | No auto-reply email to the visitor | PASS | Only `CONTACT_TO_EMAIL` receives mail |
-| **End-to-end delivery to the verified MIA inbox** | **PENDING** | Needs `SMTP_USER` + `SMTP_PASS` (Google Workspace app password) on Vercel |
+| **End-to-end delivery to the verified MIA inbox** | **PENDING** | Needs `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` on Vercel |
 
 ## Content gates (nothing unapproved is published)
 

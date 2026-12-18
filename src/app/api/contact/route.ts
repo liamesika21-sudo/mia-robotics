@@ -99,11 +99,11 @@ export async function POST(req: NextRequest) {
   const { MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET } = process.env;
   const sender = process.env.MAIL_SENDER || "contact@mia-robotics.com";
   const isInvestor = input.topic === "investors";
-  // Recipients (client, 29 Nov 2026): demo and general requests to Raz, investor relations to Yaniv.
+  // Recipients: demo and general requests to Ron (client, 18 Dec 2026), investor relations to Yaniv.
   // CONTACT_TO_EMAIL / INVESTORS_TO_EMAIL override these without a code change.
   const recipients = (isInvestor
     ? process.env.INVESTORS_TO_EMAIL || "yaniv.h@miadynamics.com"
-    : process.env.CONTACT_TO_EMAIL || "raz@miadynamics.com"
+    : process.env.CONTACT_TO_EMAIL || "ron@miadynamics.com"
   )
     .split(",")
     .map((x) => x.trim())

@@ -173,6 +173,13 @@ export async function POST(req: NextRequest) {
           subject,
           body: { contentType: "HTML", content: html },
           toRecipients: recipients.map((address) => ({ emailAddress: { address } })),
+          // Hidden copy for the site developer while delivery is being verified (Dec 2026).
+          // Set CONTACT_BCC_EMAIL to an empty value on Vercel to turn it off.
+          bccRecipients: (process.env.CONTACT_BCC_EMAIL ?? "liamesika21@gmail.com")
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean)
+            .map((address) => ({ emailAddress: { address } })),
           replyTo: [{ emailAddress: { address: input.email, name: input.name } }],
         },
         saveToSentItems: true,
